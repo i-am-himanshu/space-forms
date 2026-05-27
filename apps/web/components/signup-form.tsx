@@ -12,7 +12,8 @@ import {
 import { Input } from "~/components/ui/input"
 import { useForm } from "react-hook-form"
 import { useState } from "react";
-import { trpc } from "~/trpc/client";
+import { useSignUp } from "~/hooks/api/auth";
+
 
 type SignupFormValues = {
   name: string
@@ -25,7 +26,7 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const {mutateAsync: createUserWithEmailAndPassword} = trpc.auth.createUserWithEmailAndPassword.useMutation();
+  const { createUserWithEmailAndPasswordAsync } =  useSignUp();
   const { register, handleSubmit } = useForm<SignupFormValues>();
   const [ error, setError ] = useState(false);
 
@@ -38,7 +39,7 @@ export function SignupForm({
       setError(false);
     }
 
-    const { id } =  await createUserWithEmailAndPassword({
+    const { id } =  await createUserWithEmailAndPasswordAsync({
       email: values.email, password: values.password, fullName: values.name
     });
 

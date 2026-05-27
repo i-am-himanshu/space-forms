@@ -7,7 +7,7 @@ import { generateOpenApiDocument, createOpenApiExpressMiddleware } from "trpc-to
 import { apiReference } from "@scalar/express-api-reference";
 
 import { serverRouter, createContext } from "@repo/trpc/server";
-
+import cookieParser from 'cookie-parser'
 import { env } from "./env";
 
 export const app = express();
@@ -21,9 +21,12 @@ const openApiDocument = generateOpenApiDocument(serverRouter, {
   app.use(
     cors({
       origin: "http://localhost:3000",
+      credentials: true
     }),
   );
 // }
+
+app.use(cookieParser());
 
 app.use(express.json());
 
