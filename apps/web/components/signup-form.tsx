@@ -13,6 +13,7 @@ import { Input } from "~/components/ui/input"
 import { useForm } from "react-hook-form"
 import { useState } from "react";
 import { useSignUp } from "~/hooks/api/auth";
+import { useRouter } from "next/navigation";
 
 
 type SignupFormValues = {
@@ -29,6 +30,7 @@ export function SignupForm({
   const { createUserWithEmailAndPasswordAsync } =  useSignUp();
   const { register, handleSubmit } = useForm<SignupFormValues>();
   const [ error, setError ] = useState(false);
+  const router = useRouter();
 
   async function onSubmit(values: SignupFormValues) {
     console.log(values);
@@ -43,7 +45,11 @@ export function SignupForm({
       email: values.email, password: values.password, fullName: values.name
     });
 
-    console.log(`User created with id: ${id}`);
+    if(id) {
+      console.log(`User created with id: ${id}`);
+
+      router.replace('/dashboard');
+    }
   }
 
   return (
